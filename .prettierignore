@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+pnpm-lock.yaml
+
+# Build output
+.next
+out
+dist
+build
+
+# Test output
+coverage
+test-results
+playwright-report
+.lighthouseci
+
+# Generated files
+*.log
+*.min.js
+*.min.css
+
+# Environment files
+.env
+.env.*
+
+# Git
+.git
+
+# Other
+.DS_Store
+*.pem
+DEPENDABOT.md
+# Static WordPress clone assets (not source)
+scripts/ffc-wrap-policy-pages.mjs
+# Static WordPress clone assets (not source)
+public/
