@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+      - name: Donation check classifier tests
+        run: node --test scripts/classify-donation-response.test.cjs
 
       - name: Setup Python
         uses: actions/setup-python@v6
