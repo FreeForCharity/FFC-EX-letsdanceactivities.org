@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>
+		Let&#039;s Dance 	</title>
+	<link rel="stylesheet"
+			href="https://fonts.bunny.net/css?family=Roboto+Condensed:400,700|Roboto:400,500,300,300italic">
+	<link rel="stylesheet" href="https://letsdanceactivities.org/wp-content/plugins/wp-defender/assets/css/styles.css">
+	<style>
+		html,
+		body {
+			margin: 0;
+			padding: 0;
+		}
+
+		.wp-defender {
+			display: grid;
+			place-content: center;
+			font-family: Roboto, sans-serif;
+			color: #000;
+			font-size: 13px;
+			line-height: 18px;
+			min-height: 100vh; /* Ensure content fills at least the viewport height */
+		}
+
+		.container {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 30px;
+			width: auto;
+			max-width: 100%; /* Ensure container doesn't overflow on smaller screens */
+			padding: 0 20px; /* Add padding for better readability and spacing */
+		}
+
+		.image,
+		.plugin-icon {
+			border-radius: 50%;
+			background-repeat: no-repeat;
+			background-size: contain;
+			background-position: center;
+			max-width: 100%; /* Ensure image doesn't overflow its container */
+		}
+
+		.image {
+			width: 128px;
+			height: 128px;
+			background-image: url("https://letsdanceactivities.org/wp-content/plugins/wp-defender/assets/img/def-stand.svg");
+		}
+
+		.plugin-icon {
+			width: 30px;
+			height: 30px;
+			background-image: url("https://letsdanceactivities.org/wp-content/plugins/wp-defender/assets/img/defender-30.svg");
+		}
+
+		.powered {
+			display: grid;
+			justify-content: center;
+			gap: 10px;
+			font-size: 10px;
+			color: #C0C0C0;
+			justify-items: center;
+			padding: 0 20px;
+			max-width: 100%;
+		}
+
+		.powered strong {
+			color: #8A8A8A;
+		}
+
+		.locked_page_header {
+			color: #333333;
+		}
+
+		.message {
+			text-align: center;
+			font-size: 15px;
+			line-height: 30px;
+			color: #666666;
+		}
+
+		#countdown-time {
+			font-weight: bold;
+			font-size: 28px;
+			line-height: 40px;
+			color: #666666;
+			display: inline-flex;
+			gap: 6px;
+		}
+
+		#remaining-time {
+			margin-left: 10px;
+		}
+
+		.sui-icon-stopwatch::before {
+			color: inherit !important;
+			font-size: 24px !important;
+		}
+
+		.day-notation {
+			font-weight: normal;
+		}
+
+		#wd_step_show_success .success_icon,
+		#wd_agf_unlock_me_success .success_icon {
+			width: 60px;
+			height: 60px;
+			margin: 0 auto;
+			background-image: url("https://letsdanceactivities.org/wp-content/plugins/wp-defender/assets/img/green-icon.svg");
+			background-repeat: no-repeat;
+			background-size: contain;
+			background-position: center;
+		}
+
+	</style>
+			<link rel="stylesheet" href="https://letsdanceactivities.org/wp-content/plugins/wp-defender/assets/css/unlock.css">
+		<script src="https://letsdanceactivities.org/wp-includes/js/jquery/jquery.min.js"></script>
+	</head>
+
+<body class="sui-2-12-24">
+<div class="wp-defender">
+	<div class="container">
+		<div class="image"></div>		<h1 class="locked_page_header">Access Denied</h1>
+		<p class="message" >
+			You have been locked out due to too many attempts to access a file that doesn't exist.<br/>If you are a site admin, click on the <strong>Unlock Me</strong> button below to unlock yourself.		</p>
+					<div class="unlock_wrap sui-wrap">
+				<!--Step#1-->
+				<button type="button" id="wd_step_show_toggle"
+						class="sui-button sui-button-lg sui-button-blue"
+									>
+					<i class="sui-icon-lock" aria-hidden="true"></i>
+					Unlock Me				</button>
+				<!--Step#2-->
+				<form method="post" class="sui-box unlock_section" id="wd_step_show_form" action="">
+					<div class="sui-form-field">
+						<label for="unlock_user_field" id="label-unlock_user_field" class="sui-label">
+							Enter your registered username or email						</label>
+						<div class="sui-row">
+							<div class="sui-col-md-9">
+								<input type="text"
+										placeholder="Enter your username or email."
+										id="unlock_user_field"
+										class="sui-form-control"
+										aria-labelledby="label-unlock_user_field"
+								/>
+							</div>
+							<div class="sui-col-md-3">
+								<button type="button" class="sui-button sui-button-lg sui-button-blue"
+										id="wd_verify_user">
+									Unlock Me								</button>
+							</div>
+						</div>
+					</div>
+				</form>
+				<!--Step#3-->
+				<div class="sui-box unlock_section" id="wd_step_show_success">
+					<div class="success_icon"></div>
+					<p id="unlock_sent_email">
+						If the username/email exists, an email will be sent to your registered email address.					</p>
+					<p>
+						Didn&#039;t get the email? <a href="" id="unlock_sent_again_link">Try again</a>.					</p>
+				</div>
+
+			</div>
+							<p class="message">You will be able to attempt to access again in:</p>
+			<p id="countdown-time"><span class="sui-icon-stopwatch" aria-hidden="true"></span><span
+						id="remaining-time"></span></p>
+			</div>
+			<div class="powered">
+			<div class="plugin-icon"></div>
+			<div>
+				Powered by				<strong>Defender</strong>
+			</div>
+		</div>
+		</div>
+	<script>
+		function CountDownTimer(duration, granularity) {
+			this.duration = duration;
+			this.granularity = granularity || 1000;
+			this.tickFtns = [];
+			this.running = false;
+		}
+
+		CountDownTimer.prototype.start = function () {
+			if (this.running) {
+				return;
+			}
+			this.running = true;
+			var start = Date.now(),
+				that = this,
+				diff, obj;
+
+			(function timer() {
+				diff = that.duration - (((Date.now() - start) / 1000) | 0);
+
+				if (diff > 0) {
+					setTimeout(timer, that.granularity);
+				} else {
+					diff = 0;
+					that.running = false;
+				}
+
+				obj = CountDownTimer.parse(diff);
+				that.tickFtns.forEach(function (ftn) {
+					ftn.call(this, obj);
+				}, that);
+			}());
+		};
+
+		CountDownTimer.prototype.onTick = function (ftn) {
+			if (typeof ftn === 'function') {
+				this.tickFtns.push(ftn);
+			}
+			return this;
+		};
+
+		CountDownTimer.prototype.expired = function () {
+			return !this.running;
+		};
+
+		CountDownTimer.parse = function (seconds) {
+			const DAY_IN_SECONDS = 86400;
+			const HOUR_IN_SECONDS = 3600;
+			const MINUTES_IN_SECONDS = 60;
+
+			seconds = Number(seconds);
+
+			let days = Math.floor(seconds / DAY_IN_SECONDS);
+
+			let dayNotation = days > 1 ? 'Days' : 'Day';
+
+			let displayDays = days > 0 ? (days + '<span class="day-notation">&nbsp;' + dayNotation + '&nbsp;</span>') : '';
+
+			seconds %= DAY_IN_SECONDS;
+			let hours = String(Math.floor(seconds / HOUR_IN_SECONDS)).padStart(2, 0);
+
+			seconds %= HOUR_IN_SECONDS;
+			let minutes = String(Math.floor(seconds / MINUTES_IN_SECONDS)).padStart(2, 0);
+
+			seconds = String(seconds % MINUTES_IN_SECONDS).padStart(2, 0);
+
+			return displayDays + hours + ':' + minutes + ':' + seconds;
+		};
+
+		window.onload = function () {
+			let display = document.getElementById("remaining-time"),
+				timer = new CountDownTimer(279);
+
+			timer.onTick(format).onTick(pageRefresh).start();
+
+			function pageRefresh() {
+				if (this.expired()) {
+					setTimeout(
+						() => {
+							window.location.href = window.location.href;
+						},
+						1000 // Intentional 1 second delay to allow browser parse headers and redirect.
+					);
+				}
+			}
+
+			function format(formattedTime) {
+				display.innerHTML = formattedTime;
+			}
+		}
+	</script>
+
+	<script>
+		jQuery(function ($) {
+			//Verify user.
+			function verifyUser(that) {
+				let userField = $.trim($('#unlock_user_field').val());
+				//No action if the field is empty.
+				if ('' == userField) {
+					return;
+				}
+				let data = {
+					data: JSON.stringify({
+						'user_data': userField
+					})
+				};
+				$.ajax({
+					type: 'POST',
+					url: 'https://letsdanceactivities.org/wp-admin/admin-ajax.php?action=wp_defender/v1/hub/&_def_nonce=1f4eb23d5a&route=3eec7731a1d0e278b68ad84bf7ccebfa',
+					data: data,
+					beforeSend: function () {
+						that.prop('disabled', true);
+					},
+					success: function (response) {
+						// Enable button.
+						that.prop('disabled', false);
+						// Hide the current step and show the next one.
+						$('#wd_step_show_form').hide();
+						$('#wd_step_show_success').show();
+					},
+					error: function (e) {
+						console.log('Unexpected error occurred: ', e);
+					}
+				})
+			}
+
+			//Show a form for communication with the user.
+			$('body').on('click', '#wd_step_show_toggle', function () {
+				$(this).hide();
+				$('#wd_step_show_form').show();
+			});
+			// Verify a blocked user.
+			$('body').on('click', '#wd_verify_user', function (e) {
+				e.preventDefault();
+				verifyUser($(this));
+			});
+			$(window).on('keydown', function (event) {
+				if (event.keyCode == 13 && jQuery(event.target).attr('id') === 'unlock_user_field') {
+					verifyUser(jQuery(event.target))
+				}
+			});
+			//Show the form again.
+			$('body').on('click', '#unlock_sent_again_link', function (e) {
+				let that = $(this);
+				e.preventDefault();
+				//Check the attempt limit.
+				$.ajax({
+					type: 'POST',
+					url: 'https://letsdanceactivities.org/wp-admin/admin-ajax.php?action=wp_defender/v1/hub/&_def_nonce=7dd3e07000&route=f7ea79a4ce3e6dc147d56ca8c514f27d',
+					data: {},
+					success: function (response) {
+						if (response.success === false) {
+							location.reload();
+						}
+						$('#wd_step_show_success').hide();
+						$('#wd_step_show_form').show();
+					}
+				});
+			});
+		})
+	</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d200d7f761674df2998b0d43b0aca37f","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
