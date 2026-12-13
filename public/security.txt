@@ -20,7 +20,7 @@
 
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://letsdanceactivities.org/.well-known/security.txt
-Canonical: https://letsdanceactivities.org/security.txt
-Policy: https://letsdanceactivities.org/vulnerability-disclosure-policy
-Acknowledgments: https://letsdanceactivities.org/security-acknowledgements
+Canonical: https://freeforcharity.github.io/FFC-EX-letsdanceactivities.org/.well-known/security.txt
+Canonical: https://freeforcharity.github.io/FFC-EX-letsdanceactivities.org/security.txt
+Policy: https://freeforcharity.github.io/FFC-EX-letsdanceactivities.org/vulnerability-disclosure-policy
+Acknowledgments: https://freeforcharity.github.io/FFC-EX-letsdanceactivities.org/security-acknowledgements
