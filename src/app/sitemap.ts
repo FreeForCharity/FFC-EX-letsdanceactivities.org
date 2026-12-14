@@ -12,7 +12,7 @@
 // version asserted in a unit test — the sitemap cannot silently fall behind
 // what is published — becomes structural here, because there is no second copy
 // of the truth to drift from.
-import { readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
@@ -76,10 +76,45 @@ export const routes: readonly SitemapEntry[] = discoverExportedPages()
     priority: path === '/' ? 1.0 : 0.5,
   }))
 
+// A captured page that tells search engines not to index it (the old login
+// page) does not belong in the sitemap.
+export function isNoindex(path: string, dir: string = PUBLIC_DIR): boolean {
+  const file = join(dir, path, 'index.html')
+  if (!existsSync(file)) return false
+  return /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(
+    readFileSync(file, 'utf8')
+  )
+}
+
+// The site's own policy pages are Next.js routes (src/app/<route>/page.tsx),
+// not part of the capture, so discovery under public/ does not see them.
+export const APP_DIR = join(process.cwd(), 'src', 'app')
+export function appRoutes(dir: string = APP_DIR): string[] {
+  let entries: Dirent[]
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  return entries
+    .filter((e) => e.isDirectory() && !/^[._(]/.test(e.name))
+    .filter((e) => existsSync(join(dir, e.name, 'page.tsx')))
+    .map((e) => `/${e.name}`)
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  return routes.map((entry) => ({
-    url: siteUrl(entry.path),
+  const listed = new Set(routes.map((r) => r.path))
+  const all: SitemapEntry[] = [
+    ...routes.filter((r) => !isNoindex(r.path)),
+    ...appRoutes()
+      .filter((p) => !listed.has(p))
+      .map((path) => ({ path, changeFrequency: 'yearly' as const, priority: 0.3 })),
+  ]
+  // next.config has trailingSlash: true, so a page's canonical URL ends in "/".
+  return all.map((entry) => ({
+    // Sitemaps need escaped URLs (two post slugs end in a ☺ character).
+    url: siteUrl(entry.path === '/' ? '/' : encodeURI(`${entry.path}/`)),
     lastModified: now,
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,

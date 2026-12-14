@@ -227,6 +227,10 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     );
   }
   // The shell is the home page: its canonical and description describe `/`.
+  // Keep its origin so this page's canonical can be absolute (search engines
+  // ignore a relative canonical), and keep the policy page's own description.
+  const shellCanonical = (out.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["'](https?:\/\/[^/"']+)/i) || [])[1] || '';
+  const ownDescription = (String(policyHtml).match(/<meta\b[^>]*name=["']description["'][^>]*>/i) || [])[0] || '';
   out = out.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
   out = out.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
   out = out.replace(
@@ -240,7 +244,8 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   if (route) {
     out = out.replace(
       /<\/title>/i,
-      () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">`,
+      () =>
+        `</title><link rel="canonical" href="${shellCanonical}/${route}${depthOverride === 0 ? '' : '/'}">${ownDescription}`,
     );
   }
   return out;

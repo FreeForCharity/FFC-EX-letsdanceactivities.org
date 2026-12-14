@@ -76,4 +76,13 @@ describe('sitemap.ts', () => {
     const topLevel = routes.filter((r) => r.path !== '/' && r.path.lastIndexOf('/') === 0).length
     expect(topLevel).toBe(onDisk)
   })
+
+  // The site's own policy pages are app routes, and a captured page marked
+  // noindex (the old login page) must not be advertised to search engines.
+  it('lists the policy pages and leaves out noindex pages', () => {
+    const urls = sitemap().map((e) => e.url)
+    expect(urls).toContain(`${siteConfig.url}/privacy-policy/`)
+    expect(urls.some((u) => u.endsWith('/login/'))).toBe(false)
+    for (const u of urls) expect(u.endsWith('/')).toBe(true)
+  })
 })
