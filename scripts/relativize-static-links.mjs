@@ -55,13 +55,19 @@ for (const file of walk(root)) {
   let s = before
   if (ownOrigin) s = s.replace(ownOrigin, '')
   if (/\.html?$/i.test(file)) {
-    s = s.replace(WP_LINK, (m) => (WP_HREF.test(m) || /EditURI|wlwmanifest|pingback|api\.w\.org|shortlink/i.test(m) ? '' : m))
-    s = s.replace(/\b(href|src|action|poster|data-src|data-bg|data-href|content)=(["'])(\/[^"']*)\2/gi, (m, a, q, u) => {
-      if (a.toLowerCase() === 'content' && !/\.(png|jpe?g|webp|gif|svg|ico)(\?|$)/i.test(u)) return m
-      const r = rel(u, prefix)
-      if (r !== u) changedRefs++
-      return `${a}=${q}${r}${q}`
-    })
+    s = s.replace(WP_LINK, (m) =>
+      WP_HREF.test(m) || /EditURI|wlwmanifest|pingback|api\.w\.org|shortlink/i.test(m) ? '' : m
+    )
+    s = s.replace(
+      /\b(href|src|action|poster|data-src|data-bg|data-href|content)=(["'])(\/[^"']*)\2/gi,
+      (m, a, q, u) => {
+        if (a.toLowerCase() === 'content' && !/\.(png|jpe?g|webp|gif|svg|ico)(\?|$)/i.test(u))
+          return m
+        const r = rel(u, prefix)
+        if (r !== u) changedRefs++
+        return `${a}=${q}${r}${q}`
+      }
+    )
     s = s.replace(/\b(srcset|data-srcset)=(["'])([^"']*)\2/gi, (m, a, q, v) => {
       const out = v
         .split(',')
@@ -86,5 +92,7 @@ for (const file of walk(root)) {
     if (!check) writeFileSync(file, s)
   }
 }
-console.log(`${check ? '[check] ' : ''}${changedFiles} files, ${changedRefs} root-absolute refs made relative`)
+console.log(
+  `${check ? '[check] ' : ''}${changedFiles} files, ${changedRefs} root-absolute refs made relative`
+)
 if (check && changedFiles) process.exit(1)
