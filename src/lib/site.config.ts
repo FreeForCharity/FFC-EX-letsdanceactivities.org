@@ -207,13 +207,13 @@ export const siteConfig: SiteConfig = {
     "Let's Dance is visiting communities in Colorado for 2023. We are working on grants to get us back out to surrounding states!",
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'letsdanceactivities@gmail.com',
   keywords: ["Let's Dance"],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
   ein: '',
-  phone: { display: '', tel: '' },
+  phone: { display: '717-421-0316', tel: '+17174210316' },
   addresses: [],
   taxStatusLabel: '',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
@@ -225,17 +225,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['address', 'ein', 'guidestar', 'social', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {

@@ -1,3 +1,4 @@
+Contact: mailto:letsdanceactivities@gmail.com
 # RFC 9116 security.txt for Free For Charity footer-only template sites.
 # Keep Contact, Policy, Acknowledgments, and Canonical URLs aligned with
 # src/lib/site.config.ts before deploying a child site.
