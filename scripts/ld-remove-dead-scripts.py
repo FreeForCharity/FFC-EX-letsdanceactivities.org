@@ -18,7 +18,7 @@ import pathlib, re, sys
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'public')
 SRC_DEAD = re.compile(r'(smush-lazy-load|mailchimp-for-wp/assets/js/forms|hummingbird-assets/|wp-includes/js/(underscore|backbone)\.min|/js/(underscore|backbone)\.min)')
 INLINE_DEAD = re.compile(r'smushLazyLoadOptions|window\.mc4wp|maybePrefixUrlField|nfForms|nfUnderscore|nf-field-\{\{\{|ninja-forms|nfi18n|nfFrontEnd')
-SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script>\s*', re.S)
+SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script[^>]*>\s*', re.S | re.I)
 
 def keep(m):
     attrs, body = m.group(1), m.group(2)
