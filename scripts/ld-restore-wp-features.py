@@ -178,6 +178,7 @@ def restore(s, up):
     for old, new in OLD_LINKS.items():
         s = s.replace('href="' + old + '"', 'href="' + up + new + '"')
     s = s.replace('book-your-visit-now/https_/letsdanceactivities.org/book-your-visit-now/', 'book-your-visit-now/')
+    s = s.replace('rel="ugc">/book-your-visit-now/</a>', 'rel="ugc">' + SITE + '/book-your-visit-now/</a>')
     return s.replace('http://letsdanceactivities.files.wordpress.com', 'https://letsdanceactivities.files.wordpress.com')
 
 
