@@ -78,10 +78,10 @@ export default function DonationPolicy() {
 
           <h2 className={h2}>Gifts We Accept</h2>
           <p>
-            {name} gratefully accepts gifts of money through its donation page and by the other
-            methods it offers. Gifts of securities, real estate, vehicles or other property, and
-            in-kind goods or services are considered case by case: please contact us before making
-            one so we can confirm we are able to accept it.
+            {name} gratefully accepts gifts of money through PayPal and by the other methods it
+            offers. Gifts of securities, real estate, vehicles or other property, and in-kind goods
+            or services are considered case by case: please contact us before making one so we can
+            confirm we are able to accept it.
           </p>
           <p>
             {name} may decline any gift that does not fit its mission, that it cannot use or manage

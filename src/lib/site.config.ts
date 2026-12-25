@@ -197,14 +197,14 @@ export const siteConfig: SiteConfig = {
   name: "Let's Dance",
   tagline: "Let's Dance",
   mission:
-    "Let's Dance is visiting communities in Colorado for 2023. We are working on grants to get us back out to surrounding states!",
+    "Let's Dance is a Not for Profit organization that works with communities in Long Term Care, Nursing Facilities, Memory Care, and Special Needs and is working hard to be sure this program is available to all people, regardless of their financial situation.",
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    "Let's Dance is visiting communities in Colorado for 2023. We are working on grants to get us back out to surrounding states!",
+    "Let's Dance is a Not for Profit organization that works with communities in Long Term Care, Nursing Facilities, Memory Care, and Special Needs and is working hard to be sure this program is available to all people, regardless of their financial situation.",
   shortDescription:
-    "Let's Dance is visiting communities in Colorado for 2023. We are working on grants to get us back out to surrounding states!",
+    "Let's Dance is a Not for Profit organization that works with communities in Long Term Care, Nursing Facilities, Memory Care, and Special Needs and is working hard to be sure this program is available to all people, regardless of their financial situation.",
   url: 'https://letsdanceactivities.org',
   twitterHandle: '',
   contactEmail: 'letsdanceactivities@gmail.com',
