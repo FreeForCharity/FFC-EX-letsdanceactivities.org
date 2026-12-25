@@ -70,6 +70,8 @@ for page in ROOT.rglob('*.html'):
     new = new.replace('>../../../book-your-visit-now/index.html</a>',
                       '>letsdanceactivities.org/book-your-visit-now</a>')
 
+    new = new.replace('get notifications.\\</p>', 'get notifications.</p>')
+
     # Pictures that were still served by the charity's old wordpress.com site.
     new = new.replace(OLD + '2014/08/unnamed.jpg?w=300',
                       prefix + 'wp-content/uploads/2014/08/unnamed-300x225.jpg')
