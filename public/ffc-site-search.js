@@ -26,7 +26,7 @@
   if (!main) {
     var id = params.get('p') || params.get('page_id')
     if (params.get('s') !== null) {
-      location.replace(base + 'search/index.html?s=' + encodeURIComponent(params.get('s')))
+      location.replace(base + 'search/?s=' + encodeURIComponent(params.get('s')))
     } else if (id) {
       pages().then(function (list) {
         var found = list.filter(function (page) {

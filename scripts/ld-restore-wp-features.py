@@ -41,7 +41,7 @@ SEARCH_JS = '<script defer src="%UP%ffc-site-search.js"></script>'
 
 SEARCH = '''<button id="search-toggle" class="header-search" type="button" aria-label="Search"></button>
 							<div id="search-box" class="clearfix">
-								<form class="search-form" action="%UP%search/index.html" method="get" role="search">
+								<form class="search-form" action="%UP%search/" method="get" role="search">
 		<input type="search" name="s" class="search-field" placeholder="Search ..." autocomplete="off" aria-label="Search">
 	<button type="submit" class="search-submit" aria-label="Search"><i class="search-icon"></i></button>
 	</form> <!-- end .search-form -->							</div>  <!-- end #search-box -->
@@ -237,7 +237,6 @@ def search_page():
     s = re.sub(r'<meta (?:property="og:|name="twitter:|name="description)[^>]*>\s*', '', s)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', s, flags=re.S)
     s = re.sub(r' (?:current-menu-item|current-menu-parent|current-menu-ancestor|current_page_item)', '', s)
-    s = s.replace('<form class="search-form" action="../search/index.html"', '<form class="search-form" action="index.html"')
     s = s.replace('</body>', SEARCH_JS.replace('%UP%', '../') + '</body>', 1)
     (ROOT / 'search').mkdir(exist_ok=True)
     (ROOT / 'search/index.html').write_text(s, encoding='utf-8', errors='surrogateescape', newline='')
