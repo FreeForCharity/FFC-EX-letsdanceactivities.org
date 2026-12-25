@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     "Let's Dance is visiting communities in Colorado for 2023. We are working on grants to get us back out to surrounding states!",
   shortDescription:
     "Let's Dance is visiting communities in Colorado for 2023. We are working on grants to get us back out to surrounding states!",
-  url: 'https://freeforcharity.github.io',
+  url: 'https://letsdanceactivities.org',
   twitterHandle: '',
   contactEmail: 'letsdanceactivities@gmail.com',
   keywords: ["Let's Dance"],
