@@ -77,6 +77,13 @@ BOOKING_FIELDS = [
     ('Tell us about your community and program preferences', 'textarea', True, '', ''),
 ]
 
+# Old addresses the site still links to; WordPress guessed the page from them.
+OLD_LINKS = {
+    'http://letsdanceactivities.com/lets-dance-program/storytelling/': 'blog/handpan-storytelling/index.html',
+    'http://letsdanceactivities.com/hang-panart-instrument/': 'instrument/index.html',
+    'http://letsdanceactivities.com/about-hollis-taylor/': 'hollis/index.html',
+}
+
 BOOKING_CSS = '''<style id="ffc-booking-css">
 #ffc-booking{display:flex;flex-wrap:wrap;column-gap:2.5%;margin:0 0 30px}
 #ffc-booking>*{flex:0 0 100%;box-sizing:border-box}
@@ -168,6 +175,8 @@ def restore(s, up):
         body = re.sub(r'"\\?/(?!/)', lambda _: '"' + SITE.replace('/', '\\/') + '\\/', m.group(2))
         return m.group(1) + body.replace('\\/search\\/{search_term_string}\\/', '\\/?s={search_term_string}') + m.group(3)
     s = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld_json, s, flags=re.S)
+    for old, new in OLD_LINKS.items():
+        s = s.replace('href="' + old + '"', 'href="' + up + new + '"')
     s = s.replace('book-your-visit-now/https_/letsdanceactivities.org/book-your-visit-now/', 'book-your-visit-now/')
     return s.replace('http://letsdanceactivities.files.wordpress.com', 'https://letsdanceactivities.files.wordpress.com')
 
@@ -238,7 +247,7 @@ def main():
     pages, index = 0, []
     for f in sorted(ROOT.rglob('*.html')):
         rel = f.relative_to(ROOT)
-        if rel.parts[0] == 'search':
+        if rel.parts[0] in ('search', 'wp-content'):
             continue
         s = f.read_bytes().decode('utf-8', 'surrogateescape')
         if 'freesia' not in s:
