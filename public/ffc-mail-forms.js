@@ -114,7 +114,7 @@
     var row = make('div')
     var open = button('Open my email app')
     open.addEventListener('click', function () {
-      window.location.href = message.href
+      openEmailApp(message)
     })
     var copy = button('Copy the ' + message.thing)
     copy.addEventListener('click', function () {
@@ -154,14 +154,19 @@
           return field.getAttribute('data-ffc-label') + gap + valueOf(field)
         }),
     }
-    message.href =
+    return message
+  }
+
+  function openEmailApp(message) {
+    var address = message.to.split('@').map(encodeURIComponent).join('@')
+    var body = message.lines.join('\n').replace(/\r?\n/g, '\r\n')
+    window.location.href =
       'mailto:' +
-      message.to +
+      address +
       '?subject=' +
       encodeURIComponent(message.subject) +
       '&body=' +
-      encodeURIComponent(message.lines.join('\n').replace(/\r?\n/g, '\r\n'))
-    return message
+      encodeURIComponent(body)
   }
 
   function start() {
@@ -198,7 +203,7 @@
         return
       }
       var message = messageFrom(form)
-      window.location.href = message.href
+      openEmailApp(message)
       showPanel(form, message)
     },
     true
