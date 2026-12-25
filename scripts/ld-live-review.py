@@ -18,6 +18,8 @@ CSS = (
     'border-radius:8px;padding:12px 16px;box-sizing:border-box}}'
     '@media (min-width:768px) and (max-width:1100px){'
     '#mailchimp-top-bar.mctb-medium .mctb-close{padding-top:0;padding-bottom:0}}'
+    # A scrollbar in the menu's + buttons took the click in narrow windows.
+    '.sub-menu-toggle{overflow:hidden;padding:0}'
     # The green call button is fixed to the bottom of a phone screen.
     '@media (max-width:650px){#ffc-standard-footer{padding-bottom:84px!important}}'
 )
