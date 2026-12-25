@@ -18,10 +18,19 @@ CSS = (
     'border-radius:8px;padding:12px 16px;box-sizing:border-box}}'
     '@media (min-width:768px) and (max-width:1100px){'
     '#mailchimp-top-bar.mctb-medium .mctb-close{padding-top:0;padding-bottom:0}}'
+    # A scrollbar in the menu's + buttons took the click in narrow windows.
+    '.sub-menu-toggle{overflow:hidden;padding:0}'
     # The green call button is fixed to the bottom of a phone screen.
     '@media (max-width:650px){#ffc-standard-footer{padding-bottom:84px!important}}'
 )
 STYLE = '<style id="ffc-ld-live">' + CSS + '</style>'
+SHARE = {
+    'uploads/2017/04/about-us-1.jpg': 'uploads/2019/11/4.png',
+    'uploads/2018/01/BHP.Youtube.Art_.png': 'uploads/2018/01/BHP.Youtube.Art_-1024x576.png',
+    'uploads/2018/01/IMG_5346.jpg': 'uploads/2018/01/IMG_5346-400x300.jpg',
+    'uploads/2018/01/download.jpeg': 'uploads/2018/01/download.jpg',
+    'uploads/2024/07/James-Strong.png': 'uploads/2024/07/James-Strong-797x1024.png',
+}
 CREDIT = re.compile(
     r'[ \t]*<!--(?:(?!-->).)*(?:wpmudev\.com|wordpress\.org/plugins|callnowbutton\.com'
     r'|/ Mailchimp|Mirrored from|HTTrack)(?:(?!-->).)*-->\n?', re.S | re.I)
@@ -67,6 +76,14 @@ for page in ROOT.rglob('*.html'):
     new = re.sub(r'\s*\|\s*Powered by:\s*<a title="WordPress"[^>]*>WordPress</a>', '', new)
     new = new.replace('>../../../book-your-visit-now/index.html</a>',
                       '>letsdanceactivities.org/book-your-visit-now</a>')
+
+    new = new.replace('get notifications.\\</p>', 'get notifications.</p>')
+
+    # Share pictures whose full-size file was never copied.
+    for gone, kept in SHARE.items():
+        if gone in new:
+            new = new.replace(gone, kept)
+            new = re.sub(r'<meta property="og:image:(?:width|height)"[^>]*>\n?', '', new)
 
     # Pictures that were still served by the charity's old wordpress.com site.
     new = new.replace(OLD + '2014/08/unnamed.jpg?w=300',
