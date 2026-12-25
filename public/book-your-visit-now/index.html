@@ -591,19 +591,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<!-- SEO meta tags powered by SmartCrawl https://wpmudev.com/project/smartcrawl-wordpress-seo/ -->
 <link rel="canonical" href="https://letsdanceactivities.org/book-your-visit-now/" />
 <meta name="description" content="Schedule a visit for your community today!" />
-<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Organization","@id":"\/#schema-publishing-organization","url":"/","name":"Let&#039;s Dance "},{"@type":"WebSite","@id":"\/#schema-website","url":"/","name":"Let&#039;s Dance Activities","encoding":"UTF-8","potentialAction":{"@type":"SearchAction","target":"\/search\/{search_term_string}\/","query-input":"required name=search_term_string"}},{"@type":"Person","@id":"\/author\/hollis-taylor\/#schema-author","name":"Hollis Taylor","url":"\/author\/hollis-taylor\/"}]}</script>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Organization","@id":"https:\/\/letsdanceactivities.org\/#schema-publishing-organization","url":"https:\/\/letsdanceactivities.org\/","name":"Let&#039;s Dance "},{"@type":"WebSite","@id":"https:\/\/letsdanceactivities.org\/#schema-website","url":"https:\/\/letsdanceactivities.org\/","name":"Let&#039;s Dance Activities","encoding":"UTF-8","potentialAction":{"@type":"SearchAction","target":"https:\/\/letsdanceactivities.org\/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https:\/\/letsdanceactivities.org\/author\/hollis-taylor\/#schema-author","name":"Hollis Taylor","url":"https:\/\/letsdanceactivities.org\/author\/hollis-taylor\/"}]}</script>
 <meta property="og:type" content="website" />
-<meta property="og:url" content="/book-your-visit-now/" />
+<meta property="og:url" content="https://letsdanceactivities.org/book-your-visit-now/" />
 <meta property="og:title" content="Request your Entertainer NOW! | Let&apos;s Dance" />
 <meta property="og:description" content="Schedule a visit for your community today!" />
-<meta property="og:image" content="../wp-content/uploads/2022/08/Bookonline.LDwebsite.png" />
-<meta property="og:image:secure_url" content="../wp-content/uploads/2022/08/Bookonline.LDwebsite.png" />
+<meta property="og:image" content="https://letsdanceactivities.org/wp-content/uploads/2022/08/Bookonline.LDwebsite.png" />
+<meta property="og:image:secure_url" content="https://letsdanceactivities.org/wp-content/uploads/2022/08/Bookonline.LDwebsite.png" />
 <meta property="og:image:width" content="2000" />
 <meta property="og:image:height" content="1302" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Request your Entertainer NOW! | Let&apos;s Dance" />
 <meta name="twitter:description" content="Schedule a visit for your community today!" />
-<meta name="twitter:image" content="../wp-content/uploads/2022/08/Bookonline.LDwebsite.png" />
+<meta name="twitter:image" content="https://letsdanceactivities.org/wp-content/uploads/2022/08/Bookonline.LDwebsite.png" />
 <!-- /SEO -->
 <style id="custom-background-css">
 body.custom-background { background-color: #eded5a; }
@@ -617,7 +617,7 @@ body.custom-background { background-color: #eded5a; }
 <link rel='stylesheet' id='nf-flatpickr-css' href='../wp-content/uploads/hummingbird-assets/a3a2442aba1a885efe8df7fc005ebfff.css' media='all' />
 
 <style id="ffc-cookie-button-fix">#ffc-cookie-notice button[data-ffc-consent="accept"]{background:#333!important;color:#fff!important;border:0!important}#ffc-cookie-notice button[data-ffc-consent="decline"]{background:transparent!important;color:inherit!important;border:1px solid currentColor!important}</style></head>
-<body class="wp-singular page-template-default page page-id-529 custom-background wp-embed-responsive wp-theme-freesia-empire full-width-layout blog-large "><div id="ffc-newsletter-bar" style="background:#edde15;padding:6px 8px;text-align:center;font-family:'Varela Round',sans-serif;line-height:22px"><span style="display:inline-block;color:#222;font-size:15px;padding:5px 8px;margin-right:6px">Get on our Newsletter &amp; Get Notifications about where we are!</span><a href="mailto:letsdanceactivities@gmail.com?subject=Newsletter%20sign-up" style="display:inline-block;background:#222;color:#fff;font-size:15px;padding:5px 10px;border-radius:5px;text-transform:uppercase;text-decoration:none">Subscribe by email</a></div>
+<body class="wp-singular page-template-default page page-id-529 custom-background wp-embed-responsive wp-theme-freesia-empire full-width-layout blog-large ">
 	<div id="page" class="hfeed site">
 	<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 <!-- Masthead ============================================= -->
@@ -640,8 +640,14 @@ body.custom-background { background-color: #eded5a; }
 <li id="menu-item-7534" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7534"><a href="https://twitter.com/LetsDance501c3"><span class="screen-reader-text">Twitter Let&#8217;s Dance</span></a></li>
 <li id="menu-item-7551" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7551"><a href="https://www.instagram.com/letsdanceactivities/"><span class="screen-reader-text">Let&#8217;s Dance on Instagram</span></a></li>
 </ul>	</div><!-- end .social-links -->
-	</div><!-- end .header-social-block --> </div> <!-- end .header-info -->							
-						</div> <!-- end .container -->
+	</div><!-- end .header-social-block --> </div> <!-- end .header-info -->
+<button id="search-toggle" class="header-search" type="button" aria-label="Search"></button>
+							<div id="search-box" class="clearfix">
+								<form class="search-form" action="../search/index.html" method="get" role="search">
+		<input type="search" name="s" class="search-field" placeholder="Search ..." autocomplete="off" aria-label="Search">
+	<button type="submit" class="search-submit" aria-label="Search"><i class="search-icon"></i></button>
+	</form> <!-- end .search-form -->							</div>  <!-- end #search-box -->
+</div> <!-- end .container -->
 				</div> <!-- end .top-header -->	<!-- Main Header============================================= -->
 	<div id="sticky_header">
 		<div class="container clearfix">
@@ -751,9 +757,40 @@ body.custom-background { background-color: #eded5a; }
 
 
 <p class="wp-block-paragraph">PLEASE PLAN TO HAVE YOUR COMMUNITY IN A CIRCLE WITH NAME TAGS WHEN WE VISIT!<code><br> 
-<div class="ffc-contact-instead" style="padding:16px;border:1px solid #ccc;border-radius:6px;margin:12px 0"><p style="margin:6px 0">To book a visit, email <a href="mailto:letsdanceactivities@gmail.com">letsdanceactivities@gmail.com</a> or call <a href="tel:+17174210316">717-421-0316</a>.</p><p style="margin:6px 0">Please include your facility name, city and preferred dates.</p></div>
-        <!-- That data is being printed as a workaround to page builders reordering the order of the scripts loaded-->
-        </code></p>
+</code></p>
+<style id="ffc-booking-css">
+#ffc-booking{display:flex;flex-wrap:wrap;column-gap:2.5%;margin:0 0 30px}
+#ffc-booking>*{flex:0 0 100%;box-sizing:border-box}
+#ffc-booking hr{height:1px;margin:0 0 25px;border:0;background:#ddd}
+#ffc-booking .ffc-req{color:#e80000}
+#ffc-booking .ffc-field{margin:0 0 25px}
+#ffc-booking .ffc-field label{display:block;margin:0 0 10px;font-weight:700}
+#ffc-booking .ffc-field input,#ffc-booking .ffc-field textarea{box-sizing:border-box;width:100%;margin:0;padding:11px;border:1px solid #ddd;border-radius:4px;background:#f9f9f9;font:inherit;color:inherit}
+#ffc-booking .ffc-field input{height:44px}
+#ffc-booking .ffc-field textarea{height:200px}
+@media (min-width:601px){#ffc-booking .half{flex-basis:48.75%}#ffc-booking .alone{margin-right:48.75%}}
+</style>
+<h3>Request a visit for YOUR community NOW!</h3>
+<form id="ffc-booking" method="post" action="mailto:letsdanceactivities@gmail.com" enctype="text/plain" data-ffc-to="letsdanceactivities@gmail.com" data-ffc-subject="Visit request" data-ffc-thing="request">
+<div>Fields marked with an <span class="ffc-req">*</span> are required</div>
+<hr>
+<div><p>We are excited and honored to offer this special program all over the state of Colorado. This program inspires so many of us and we want to add YOUR community to our schedule.</p><p>Hopefully, you looked at your schedule above and found a time we are visiting your area. Then choose the dates that we have openings, we need travel time between places, usually, we do mornings, afternoons, evenings as well as weekends.</p><p>Please request 2 dates for your community and within 48 hours we will respond with a W9, invoice, vaccination records, and confirmation with set-up instructions.</p></div>
+<hr>
+<div class="ffc-field half"><label for="ffc-booking-0">First Name <span class="ffc-req">*</span></label><input type="text" id="ffc-booking-0" name="First Name" data-ffc-label="First Name" required autocomplete="given-name"></div>
+<div class="ffc-field half"><label for="ffc-booking-1">Last Name <span class="ffc-req">*</span></label><input type="text" id="ffc-booking-1" name="Last Name" data-ffc-label="Last Name" required autocomplete="family-name"></div>
+<div class="ffc-field half alone"><label for="ffc-booking-2">Facility or Community Name <span class="ffc-req">*</span></label><input type="text" id="ffc-booking-2" name="Facility or Community Name" data-ffc-label="Facility or Community Name" required autocomplete="organization"></div>
+<div class="ffc-field half"><label for="ffc-booking-3">Email <span class="ffc-req">*</span></label><input type="email" id="ffc-booking-3" name="Email" data-ffc-label="Email" required autocomplete="email"></div>
+<div class="ffc-field half"><label for="ffc-booking-4">Phone <span class="ffc-req">*</span></label><input type="tel" id="ffc-booking-4" name="Phone" data-ffc-label="Phone" required autocomplete="tel"></div>
+<div class="ffc-field"><label for="ffc-booking-5">Address</label><input type="text" id="ffc-booking-5" name="Address" data-ffc-label="Address" autocomplete="street-address"></div>
+<hr>
+<div class="ffc-field"><label for="ffc-booking-7">#1 Date Preferred <span class="ffc-req">*</span></label><input type="date" id="ffc-booking-7" name="#1 Date Preferred" data-ffc-label="#1 Date Preferred" required></div>
+<div class="ffc-field"><label for="ffc-booking-8">#1 Preferred Time <span class="ffc-req">*</span></label><input type="text" id="ffc-booking-8" name="#1 Preferred Time" data-ffc-label="#1 Preferred Time" required></div>
+<div class="ffc-field"><label for="ffc-booking-9">#2 Date Preferred <span class="ffc-req">*</span></label><input type="date" id="ffc-booking-9" name="#2 Date Preferred" data-ffc-label="#2 Date Preferred" required></div>
+<div class="ffc-field"><label for="ffc-booking-10">#2 Preferred Time <span class="ffc-req">*</span></label><input type="text" id="ffc-booking-10" name="#2 Preferred Time" data-ffc-label="#2 Preferred Time" required></div>
+<div class="ffc-field"><label for="ffc-booking-11">How Much Can your Community Afford? <span class="ffc-req">*</span></label><input type="text" id="ffc-booking-11" name="How Much Can your Community Afford?" data-ffc-label="How Much Can your Community Afford?" required></div>
+<div class="ffc-field"><label for="ffc-booking-12">Tell us about your community and program preferences <span class="ffc-req">*</span></label><textarea id="ffc-booking-12" name="Tell us about your community and program preferences" data-ffc-label="Tell us about your community and program preferences" required></textarea></div>
+<div><input type="submit" value="Book Your Visit NOW!"></div>
+</form>
 		</div> <!-- entry-content clearfix-->
 		
 <div id="comments" class="comments-area">
@@ -848,7 +885,19 @@ var freesiaempire_slider_value = {"transition_effect":"fade","transition_delay":
 <script id="freesiaempire-skip-link-focus-fix-js" src="../wp-content/themes/freesia-empire/js/skip-link-focus-fix0e03.js?ver=7.1.5"></script>
 <!-- Rich Text Editor Templates -->
 
-<footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../privacy-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Privacy Policy</a><a href="../cookie-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Cookie Policy</a><a href="../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="https://github.com/FreeForCharity/FFC-EX-letsdanceactivities.org#manage-this-site" style="color:inherit;text-decoration:underline">Manage this site</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it. See our <a href="../cookie-policy/" style="color:inherit;text-decoration:underline">Cookie Policy</a>.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px;padding:6px 14px;border:0;border-radius:4px;background:#333;color:#fff;cursor:pointer;font:inherit">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer;font:inherit">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;var s=g(src);f.style.background=bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){acc.style.background=g(a).color;}}})();</script></body>
+<div id="mailchimp-top-bar" class="mctb mctb-sticky mctb-position-top mctb-medium">
+<div class="mctb-bar">
+<form method="post" action="mailto:letsdanceactivities@gmail.com" enctype="text/plain" data-ffc-to="letsdanceactivities@gmail.com" data-ffc-subject="Newsletter sign-up" data-ffc-thing="sign-up">
+<label class="mctb-label" for="mailchimp-top-bar__email">Get on our Newsletter &amp; Get Notifications about where we are!</label>
+<input type="email" name="email" placeholder="Your email address.." class="mctb-email" required id="mailchimp-top-bar__email" autocomplete="email" data-ffc-label="Please add this address to the newsletter">
+<input type="submit" value="Subscribe" class="mctb-button">
+<input type="hidden" name="_mctb_no_js" value="1">
+</form>
+</div>
+</div>
+<script>var mctb = {"cookieLength":"365","icons":{"hide":"&#x25B2;","show":"&#x25BC;"},"position":"top","state":{"submitted":false,"success":false}};</script>
+<script defer src="../wp-content/plugins/mailchimp-top-bar/assets/script725d.js?ver=1.7.8"></script>
+<footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../privacy-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Privacy Policy</a><a href="../cookie-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Cookie Policy</a><a href="../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="https://github.com/FreeForCharity/FFC-EX-letsdanceactivities.org#manage-this-site" style="color:inherit;text-decoration:underline">Manage this site</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it. See our <a href="../cookie-policy/" style="color:inherit;text-decoration:underline">Cookie Policy</a>.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px;padding:6px 14px;border:0;border-radius:4px;background:#333;color:#fff;cursor:pointer;font:inherit">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer;font:inherit">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;var s=g(src);f.style.background=bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){acc.style.background=g(a).color;}}})();</script><script defer src="../ffc-mail-forms.js"></script></body>
 
 <!-- Mirrored from letsdanceactivities.org/book-your-visit-now/ by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 06 Dec 2026 15:17:42 GMT -->
 </html>
